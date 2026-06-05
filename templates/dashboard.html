@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="stats">
+    <div class="stat-card">
+        <div class="numero">{{ total_pedidos }}</div>
+        <div class="label">Pedidos hoy</div>
+    </div>
+    <div class="stat-card">
+        <div class="numero">${{ total_ventas }}</div>
+        <div class="label">Ventas hoy</div>
+    </div>
+    <div class="stat-card">
+        <div class="numero">{{ pendientes }}</div>
+        <div class="label">Pendientes</div>
+    </div>
+    <div class="stat-card">
+        <div class="numero">{{ total_platos }}</div>
+        <div class="label">Platos en menú</div>
+    </div>
+</div>
+
+<div class="card">
+    <h2>📋 Últimos pedidos</h2>
+    <table>
+        <tr>
+            <th>Cliente</th><th>Plato</th><th>Precio</th><th>Estado</th><th>Hora</th><th>Acción</th>
+        </tr>
+        {% for p in pedidos %}
+        <tr>
+            <td>@{{ p.username }}</td>
+            <td>{{ p.plato }}</td>
+            <td>${{ p.precio }}</td>
+            <td><span class="badge badge-{{ p.estado }}">{{ p.estado }}</span></td>
+            <td>{{ p.fecha }}</td>
+            <td>
+                {% if p.estado == 'pendiente' %}
+                <a href="/panel/completar/{{ p.id }}" class="btn btn-success">✅</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}

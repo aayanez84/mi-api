@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+    <h2>➕ Agregar plato</h2>
+    <form action="/panel/menu/agregar" method="post">
+        <div>
+            <label>Nombre del plato</label>
+            <input type="text" name="nombre" placeholder="🍕 Pizza Margherita" required>
+        </div>
+        <div>
+            <label>Precio</label>
+            <input type="number" name="precio" step="0.01" placeholder="8.50" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Agregar</button>
+    </form>
+</div>
+
+<div class="card">
+    <h2>🍽️ Menú actual</h2>
+    <table>
+        <tr><th>Plato</th><th>Precio</th><th>Estado</th><th>Acción</th></tr>
+        {% for plato in menu %}
+        <tr>
+            <td>{{ plato.nombre }}</td>
+            <td>${{ plato.precio }}</td>
+            <td>{{ "✅ Disponible" if plato.disponible else "❌ Oculto" }}</td>
+            <td>
+                {% if plato.disponible %}
+                <a href="/panel/menu/quitar/{{ plato.id }}" class="btn btn-danger">Quitar</a>
+                {% else %}
+                <a href="/panel/menu/activar/{{ plato.id }}" class="btn btn-success">Activar</a>
+                {% endif %}
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+{% endblock %}
